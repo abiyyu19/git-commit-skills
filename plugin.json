@@ -1,0 +1,6 @@
+{
+  "name": "git-commit",
+  "displayName": "Git Commit Workflow",
+  "description": "A cross-stack Agent Skill for safe, verified, atomic per-module git commits and clean branch pushes.",
+  "version": "1.0.0"
+}
