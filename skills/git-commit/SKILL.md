@@ -5,37 +5,37 @@ description: Enforce a safe, verified, staged per-module git commit and push wor
 
 # Git Commit & Push Workflow (Universal)
 
-Pastikan setiap proses `git commit` dan `git push` berjalan aman, terverifikasi, dan bertahap per modul di stack atau repositori mana pun.
+Ensure every `git commit` and `git push` is safe, verified, and split into clean, atomic per-module commits across any tech stack or repository.
 
-## 1. Verifikasi Sebelum Commit
+## 1. Pre-Commit Verification
 
-- **Cek & jalankan pemeriksaan proyek** yang relevan dengan tech stack repositori:
-  - Jalankan codegen/build jika menyentuh file yang membutuhkan generator (misalnya ORM, serializer, router, atau schema).
-  - Jalankan linter/static analysis dan pastikan bersih.
-  - Jalankan formatter sesuai standar proyek.
-  - Jalankan test suite dan pastikan semua lulus.
-- **Periksa data sensitif sebelum staging/commit (`git diff --cached`):**
-  - Pastikan tidak ada credential, API key, signing key, token, file `.env`, atau data sensitif lain yang ikut ter-stage, terutama pada repositori publik.
+- **Run stack-appropriate project checks:**
+  - Run codegen/build if touching generated files (e.g., ORM, serializers, routers, or schemas).
+  - Run the linter/static analyzer and ensure zero errors.
+  - Run the project formatter to match code style.
+  - Run the test suite and ensure all tests pass.
+- **Inspect staged changes for secrets (`git diff --cached`):**
+  - Verify no credentials, API keys, signing keys, tokens, `.env` files, or sensitive data are staged, especially in public repositories.
 
-## 2. Commit Bertahap per Module (Atomic Commits)
+## 2. Atomic Per-Module Commits
 
-- Pisahkan commit berdasarkan module atau layer logis (misalnya `dependencies/config`, `core/shared`, `ui/theme`, `features/<nama>`, `tests`, `docs`).
-- Hindari menggabungkan perubahan lintas banyak module yang tidak saling terkait ke dalam satu commit besar.
+- Split commits by logical module or layer (e.g., `dependencies/config`, `core/shared`, `ui/theme`, `features/<name>`, `tests`, `docs`).
+- Avoid bundling unrelated changes across multiple modules into a single large commit.
 
-## 3. Format & Gaya Commit Message
+## 3. Commit Message Format & Style
 
-- **Format:** `<type>: <deskripsi singkat>` (tanpa scope `(...)`, cukup single-line).
-- **Bahasa & gaya:** Bahasa Inggris, huruf kecil (*lowercase*) di awal deskripsi setelah `:`, menggunakan kata kerja imperatif (`add`, `create`, `implement`, `use`, `update`, `change`, `remove`, `rename`, `tidy up`).
-- **Daftar `type`:**
-  - `feat:` — fitur, komponen, halaman, atau service baru
-  - `refactor:` — penyesuaian kode/UI, pemindahan file, update state/skema/model, pembersihan kode
-  - `fix:` — perbaikan bug, logic, layout, atau error
-  - `chore:` — penambahan/upgrade library, konfigurasi env, CI, atau tooling
-  - `docs:` — dokumentasi (`AGENTS.md`, `ROADMAP.md`, `README`, changelog)
-  - `style:` — penyesuaian formatting/style tanpa ubah logic
+- **Format:** `<type>: <short description>` (no `(...)` scope, single-line only).
+- **Language & tone:** English, lowercase immediately after `:`, using imperative verbs (`add`, `create`, `implement`, `use`, `update`, `change`, `remove`, `rename`, `tidy up`).
+- **Allowed `type` prefixes:**
+  - `feat:` — new feature, component, page, or service
+  - `refactor:` — code/UI restructuring, moving files, updating state/schemas/models, cleanup
+  - `fix:` — bug, logic, layout, or error fix
+  - `chore:` — dependency additions/upgrades, env config, CI, or tooling
+  - `docs:` — documentation (`AGENTS.md`, `ROADMAP.md`, `README`, changelog)
+  - `style:` — formatting/style adjustments without logic changes
 
-## 4. Aturan Branch & Push
+## 4. Branch & Push Rules
 
-- Cek branch aktif sebelum push (`git status` / `git branch`) agar tidak salah target branch.
-- Ikuti konvensi branch & alur PR/CI yang tertulis di `AGENTS.md` atau `CONTRIBUTING.md` repositori jika ada (default: kerjakan fitur di branch fitur `feat/<nama-fitur>` dari branch utama/integrasi, lalu integrasikan lewat PR).
-- Push ke remote sesuai branch aktif (`git push origin <branch>` atau `git push -u origin <branch>` untuk branch baru), lalu pastikan working tree bersih (`git status`).
+- Check the active branch before pushing (`git status` / `git branch`) to avoid pushing to the wrong target.
+- Follow the repository's branch and PR/CI workflow in `AGENTS.md` or `CONTRIBUTING.md` if present (default: develop features on `feat/<feature-name>` from the main integration branch, then merge via PR).
+- Push to the matching remote branch (`git push origin <branch>` or `git push -u origin <branch>` for new branches), then verify the working tree is clean (`git status`).
